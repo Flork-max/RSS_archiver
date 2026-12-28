@@ -1,6 +1,6 @@
 # FYP news collection into Supabase
 
-This collects RSS/Atom metadata and feed summaries in one pass, stores it in Supabase Postgres, then exits. GitHub Actions repeats the pass approximately every 15 minutes. It is the RSS part of the FYP platform layer; it does not yet implement GDELT ingestion, event extraction, corroboration, or risk prediction.
+This collects RSS/Atom metadata and feed summaries in one pass, stores it in Supabase Postgres, then exits. GitHub Actions repeats the pass approximately every hour. It is the RSS part of the FYP platform layer; it does not yet implement GDELT ingestion, event extraction, corroboration, or risk prediction.
 
 ## 1 Create the database tables
 
@@ -34,7 +34,7 @@ In repository Settings → Secrets and variables → Actions, create a repositor
 
 Optionally add the repository variable `NEWS_USER_AGENT`, e.g. `FYP-news-collector/1.0 (academic research; contact: your-email@example.com)`.
 
-Commit to the default branch. Open Actions → Collect news → Run workflow. Confirm that the run succeeds, then inspect the tables. The workflow schedules runs at minutes 7, 22, 37 and 52 of each hour (UTC). These are minutes 12, 27, 42 and 57 in Pakistan time.
+Commit to the default branch. Open Actions → Collect news → Run workflow. Confirm that the run succeeds, then inspect the tables. The workflow schedules runs at minute 7 of each hour (UTC). This is also minute 7 in Pakistan time.
 
 GitHub scheduling can be delayed or dropped during high load. Public repository schedules can be disabled after 60 days without repository activity. This is near-real-time polling with no guaranteed delivery time, and is not suitable as the sole scheduler for a safety-critical alert service. Scheduled workflows need the file on the default branch. Check your account's Actions usage allowance, especially for private repositories.
 
